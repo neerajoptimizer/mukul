@@ -1,7 +1,14 @@
 import ContactForm from './ContactForm';
+import { Icon, FacebookIcon, YouTubeIcon } from './Icons';
 
 export const WA = '918876543210';
 export const PHONE_DISPLAY = '+91 88765 43210';
+export const SOCIAL = {
+  instagram: 'https://www.instagram.com/askmukul_',
+  facebook: 'https://www.facebook.com/',   // TODO: replace with the real Facebook page URL
+  youtube: 'https://www.youtube.com/',     // TODO: replace with the real YouTube channel URL
+};
+export const ADDRESS = 'Noida, India';
 export const waLink = (t = 'Hello Mukul, I would like to know more about your property opportunities.') =>
   `https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
 
@@ -10,6 +17,22 @@ const WaIcon = ({ size = 20 }) => (
     <path d="M16 3C9 3 3.4 8.6 3.4 15.5c0 2.3.6 4.4 1.7 6.3L3 29l7.4-2c1.8 1 3.6 1.5 5.6 1.5 6.9 0 12.6-5.6 12.6-12.5S22.9 3 16 3zm6.6 17.7c-.3.8-1.7 1.5-2.3 1.6-.6.1-1.3.1-2.1-.1-.5-.2-1.1-.4-1.9-.8-3.300-1.400-5.400-4.700-5.600-4.900-.2-.2-1.300-1.700-1.300-3.200s.8-2.300 1.100-2.600c.3-.3.600-.4.800-.4h.6c.2 0 .5-.1.7.5l1 2.400c.1.200.1.400 0 .6l-.4.600-.5.600c-.2.200-.4.400-.2.800.2.400 1 1.600 2.100 2.600 1.400 1.200 2.600 1.600 3 1.800.4.200.6.200.8-.1l1.100-1.300c.3-.3.500-.3.800-.2l2.400 1.100c.3.200.5.300.6.400.1.200.1.800-.2 1.500z" />
   </svg>
 );
+
+export function Socials() {
+  const items = [
+    ['Instagram', SOCIAL.instagram, <Icon key="i" name="instagram" size={20} />, 'ig'],
+    ['Facebook', SOCIAL.facebook, <FacebookIcon key="f" />, 'fb'],
+    ['YouTube', SOCIAL.youtube, <YouTubeIcon key="y" />, 'yt'],
+    ['WhatsApp', waLink(), <WaIcon key="w" />, 'wa2'],
+  ];
+  return (
+    <div className="socials">
+      {items.map(([n, h, ic, c]) => (
+        <a key={n} href={h} target="_blank" rel="noopener" aria-label={n} title={n} className={'soc ' + c}>{ic}</a>
+      ))}
+    </div>
+  );
+}
 
 export function Defs() {
   return (
@@ -31,9 +54,9 @@ export function TopBar() {
   return (
     <div className="topbar">
       <div className="container">
-        <span>📍 Chapra, Bihar &nbsp;•&nbsp; Free consultation &amp; site-visit guidance</span>
+        <span className="tb-l"><Icon name="pin" size={14} /> Noida, India &nbsp;•&nbsp; Free consultation &amp; site-visit guidance</span>
         <span className="tb-r">
-          <a href={`tel:+${WA}`}>📞 {PHONE_DISPLAY}</a>
+          <a href={`tel:+${WA}`}><Icon name="phone" size={14} /> {PHONE_DISPLAY}</a>
           <a href={waLink()} target="_blank" rel="noopener"><WaIcon size={14} /> WhatsApp us</a>
         </span>
       </div>
@@ -51,7 +74,7 @@ export function Hero() {
           <h1>Smart Investment,<br /><span className="g">Secure Future.</span></h1>
           <p>
             Land, plotting and infrastructure-led investments guided by <strong style={{ color: '#fff' }}>Mukul Anand</strong> —
-            29+ years of hands-on real estate experience, from Chapra to Dholera SIR.
+            29+ years of hands-on real estate experience, from Noida to Dholera SIR.
           </p>
           <div className="cta">
             <a href={waLink()} target="_blank" rel="noopener" className="btn btn-wa"><WaIcon /> Chat on WhatsApp</a>
@@ -70,8 +93,8 @@ export function Hero() {
         </div>
         <div className="portrait">
           <div className="frame"><img src="/mukul.jpg" alt="Mukul Anand, Director – Mukul Infra & Developers" fetchPriority="high" /></div>
-          <div className="badge b1"><div className="ic">🏙️</div><div><b>Mukul Anand</b>Director &amp; Investor Consultant</div></div>
-          <div className="badge b2"><div className="ic">📈</div><div><b>Smart Cities</b>Infrastructure Growth</div></div>
+          <div className="badge b1"><div className="ic"><Icon name="building" size={20} /></div><div><b>Mukul Anand</b>Director &amp; Investor Consultant</div></div>
+          <div className="badge b2"><div className="ic"><Icon name="trend" size={20} /></div><div><b>Smart Cities</b>Infrastructure Growth</div></div>
         </div>
       </div>
     </section>
@@ -214,12 +237,12 @@ export function Gallery() {
 
 export function Trust() {
   const items = [
-    ['🛡️', 'Title Verification', 'Ownership chain and sale-deed history checked before we recommend anything.'],
-    ['📑', 'Clear Documentation', 'Encumbrance, land records and approvals reviewed with you — in plain language.'],
-    ['📍', 'Site Inspection', 'We encourage you to see the land and surroundings in person before you commit.'],
-    ['⚖️', 'Legal Clarity', 'Registry and paperwork support so there are no surprises after purchase.'],
-    ['💬', 'Honest Advice', 'Realistic timelines and risks shared upfront — never guaranteed-return promises.'],
-    ['🤝', 'After-Sales Support', 'We stay in touch long after registration, for the long-term relationship.'],
+    ['shield', 'Title Verification', 'Ownership chain and sale-deed history checked before we recommend anything.'],
+    ['file', 'Clear Documentation', 'Encumbrance, land records and approvals reviewed with you — in plain language.'],
+    ['pin', 'Site Inspection', 'We encourage you to see the land and surroundings in person before you commit.'],
+    ['scale', 'Legal Clarity', 'Registry and paperwork support so there are no surprises after purchase.'],
+    ['chat', 'Honest Advice', 'Realistic timelines and risks shared upfront — never guaranteed-return promises.'],
+    ['users', 'After-Sales Support', 'We stay in touch long after registration, for the long-term relationship.'],
   ];
   return (
     <section className="trust dark" id="trust">
@@ -229,7 +252,7 @@ export function Trust() {
         <p className="lead rv">A buying decision this big deserves a careful process. Here is what we check, every time.</p>
         <div className="trust-grid">
           {items.map(([ic, t, d], i) => (
-            <div className={`t-card rv d${i % 3}`} key={t}><span className="t-ic">{ic}</span><h4>{t}</h4><p>{d}</p></div>
+            <div className={`t-card rv d${i % 3}`} key={t}><span className="t-ic"><Icon name={ic} size={26} /></span><h4>{t}</h4><p>{d}</p></div>
           ))}
         </div>
       </div>
@@ -267,7 +290,7 @@ export function CtaBand() {
         </div>
         <div className="cta-btns">
           <a href={waLink()} target="_blank" rel="noopener" className="btn btn-wa"><WaIcon /> WhatsApp Now</a>
-          <a href={`tel:+${WA}`} className="btn btn-ghost">📞 Call {PHONE_DISPLAY}</a>
+          <a href={`tel:+${WA}`} className="btn btn-ghost"><Icon name="phone" size={18} /> Call {PHONE_DISPLAY}</a>
         </div>
       </div>
     </section>
@@ -325,10 +348,13 @@ export function Contact() {
           <p className="lead" style={{ color: '#aab8d3' }}>Book a free consultation with Mukul Anand. Tell us what you&apos;re looking for and we&apos;ll respond personally — usually the same day.</p>
           <a href={waLink()} target="_blank" rel="noopener" className="btn btn-wa" style={{ marginTop: 24 }}><WaIcon /> Start a WhatsApp chat</a>
           <div className="c-list">
-            <div className="c-item"><div className="ci">📞</div><div><small>Call / WhatsApp</small><a href={`tel:+${WA}`}>{PHONE_DISPLAY}</a></div></div>
-            <div className="c-item"><div className="ci">✉️</div><div><small>Email</small><a href="mailto:info@mukulinfra.com">info@mukulinfra.com</a></div></div>
-            <div className="c-item"><div className="ci">📍</div><div><small>Office</small><span>Chapra, Bihar, India</span></div></div>
-            <div className="c-item"><div className="ci">📸</div><div><small>Instagram</small><a href="https://www.instagram.com/askmukul_" target="_blank" rel="noopener">@askmukul_</a></div></div>
+            <div className="c-item"><div className="ci"><Icon name="phone" /></div><div><small>Call / WhatsApp</small><a href={`tel:+${WA}`}>{PHONE_DISPLAY}</a></div></div>
+            <div className="c-item"><div className="ci"><Icon name="mail" /></div><div><small>Email</small><a href="mailto:info@mukulinfra.com">info@mukulinfra.com</a></div></div>
+            <div className="c-item"><div className="ci"><Icon name="pin" /></div><div><small>Office</small><span>Noida, India</span></div></div>
+            <div className="c-item"><div className="ci"><Icon name="instagram" /></div><div><small>Instagram</small><a href={SOCIAL.instagram} target="_blank" rel="noopener">@askmukul_</a></div></div>
+          </div>
+          <Socials />
+          <div>
           </div>
         </div>
         <ContactForm />
@@ -345,13 +371,14 @@ export function Footer() {
           <div>
             <img className="f-logo" src="/logo.jpg" alt="Mukul Infra & Developers – Trusted Property Partner" />
             <p className="t">Trusted Property Partner. Smart Investment, Secure Future.</p>
+            <Socials />
           </div>
           <div><h5>Company</h5><ul><li><a href="#about">About</a></li><li><a href="#services">Services</a></li><li><a href="#trust">Trust Promise</a></li><li><a href="#faq">FAQ</a></li></ul></div>
           <div><h5>Focus</h5><ul><li><a href="#dholera">Dholera SIR</a></li><li><a href="#portfolio">Property Types</a></li><li><a href="#process">Our Process</a></li></ul></div>
-          <div><h5>Connect</h5><ul><li><a href={`tel:+${WA}`}>{PHONE_DISPLAY}</a></li><li><a href="mailto:info@mukulinfra.com">info@mukulinfra.com</a></li><li><a href="https://www.instagram.com/askmukul_" target="_blank" rel="noopener">Instagram</a></li></ul></div>
+          <div><h5>Connect</h5><ul><li><a href={`tel:+${WA}`}>{PHONE_DISPLAY}</a></li><li><a href="mailto:info@mukulinfra.com">info@mukulinfra.com</a></li><li><a href={SOCIAL.instagram} target="_blank" rel="noopener">Instagram</a></li><li><a href={SOCIAL.facebook} target="_blank" rel="noopener">Facebook</a></li><li><a href={SOCIAL.youtube} target="_blank" rel="noopener">YouTube</a></li><li>Noida, India</li></ul></div>
         </div>
         <p className="disclaimer">Disclaimer: Real estate investments are subject to market risks. Information on this website is for general guidance only and does not constitute financial advice or a guarantee of returns. Images are for representation only. Please verify all details, approvals and documents independently before investing.</p>
-        <div className="f-bot"><span>© {new Date().getFullYear()} Mukul Infra &amp; Developers. All rights reserved.</span><span>Chapra, Bihar, India</span></div>
+        <div className="f-bot"><span>© {new Date().getFullYear()} Mukul Infra &amp; Developers. All rights reserved.</span><span>Noida, India</span></div>
       </div>
     </footer>
   );
@@ -365,9 +392,9 @@ export function FloatingActions() {
         <WaIcon size={32} />
       </a>
       <div className="mbar">
-        <a href={`tel:+${WA}`}>📞 Call</a>
+        <a href={`tel:+${WA}`}><Icon name="phone" size={18} /> Call</a>
         <a href={waLink()} target="_blank" rel="noopener" className="m-wa"><WaIcon size={18} /> WhatsApp</a>
-        <a href="#contact">📝 Enquire</a>
+        <a href="#contact"><Icon name="edit" size={18} /> Enquire</a>
       </div>
     </>
   );
