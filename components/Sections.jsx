@@ -1,8 +1,8 @@
 import ContactForm from './ContactForm';
 import { Icon, FacebookIcon, YouTubeIcon } from './Icons';
 
-export const WA = '918876543210';
-export const PHONE_DISPLAY = '+91 88765 43210';
+export const WA = '919115963966';
+export const PHONE_DISPLAY = '+91 91159 63966';
 export const SOCIAL = {
   instagram: 'https://www.instagram.com/askmukul_',
   facebook: 'https://www.facebook.com/',   // TODO: replace with the real Facebook page URL

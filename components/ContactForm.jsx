@@ -7,7 +7,7 @@ export default function ContactForm() {
   const submit = (e) => {
     e.preventDefault();
     const text = `Hello Mukul, I'd like a consultation.\nName: ${f.n}\nPhone: ${f.p}\nInterested in: ${f.i}\nBudget: ${f.b}\nMessage: ${f.m}`;
-    window.open('https://wa.me/918876543210?text=' + encodeURIComponent(text), '_blank');
+    window.open('https://wa.me/919115963966?text=' + encodeURIComponent(text), '_blank');
   };
   return (
     <form className="form rv d1" onSubmit={submit}>
