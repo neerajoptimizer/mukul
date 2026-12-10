@@ -361,3 +361,5 @@ footer .socials{margin-top:18px}
 .t-dots button.on{width:30px;border-radius:999px;background:var(--grad-gold)}
 @media(max-width:1020px){.t-item{flex-basis:calc((100% - 24px)/2)}.t-nav.prev{left:-8px}.t-nav.next{right:-8px}}
 @media(max-width:640px){.t-item{flex-basis:88%}.t-nav{display:none}}
+.c-item .mp{color:var(--gold-2);font-size:.82rem;font-weight:500;white-space:nowrap}
+.c-item a{line-height:1.5}

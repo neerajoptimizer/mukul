@@ -8,7 +8,9 @@ export const SOCIAL = {
   facebook: 'https://www.facebook.com/',   // TODO: replace with the real Facebook page URL
   youtube: 'https://www.youtube.com/',     // TODO: replace with the real YouTube channel URL
 };
-export const ADDRESS = 'Noida, India';
+export const ADDRESS_LINES = ['905, Signature Tower 1', 'SG Highway', 'Ahmedabad, Gujarat, India'];
+export const ADDRESS = ADDRESS_LINES.join(', ');
+export const MAP_LINK = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('Signature Tower 1, SG Highway, Ahmedabad');
 export const waLink = (t = 'Hello Mukul, I would like to know more about your property opportunities.') =>
   `https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
 
@@ -54,7 +56,7 @@ export function TopBar() {
   return (
     <div className="topbar">
       <div className="container">
-        <span className="tb-l"><Icon name="pin" size={14} /> Noida, India &nbsp;•&nbsp; Free consultation &amp; site-visit guidance</span>
+        <span className="tb-l"><Icon name="pin" size={14} /> 905, Signature Tower 1, SG Highway, Ahmedabad &nbsp;•&nbsp; Free consultation &amp; site-visit guidance</span>
         <span className="tb-r">
           <a href={`tel:+${WA}`}><Icon name="phone" size={14} /> {PHONE_DISPLAY}</a>
           <a href={waLink()} target="_blank" rel="noopener"><WaIcon size={14} /> WhatsApp us</a>
@@ -74,7 +76,7 @@ export function Hero() {
           <h1>Smart Investment,<br /><span className="g">Secure Future.</span></h1>
           <p>
             Land, plotting and infrastructure-led investments guided by <strong style={{ color: '#fff' }}>Mukul Anand</strong> —
-            29+ years of hands-on real estate experience, from Noida to Dholera SIR.
+            29+ years of hands-on real estate experience, from Ahmedabad to Dholera SIR.
           </p>
           <div className="cta">
             <a href={waLink()} target="_blank" rel="noopener" className="btn btn-wa"><WaIcon /> Chat on WhatsApp</a>
@@ -350,7 +352,7 @@ export function Contact() {
           <div className="c-list">
             <div className="c-item"><div className="ci"><Icon name="phone" /></div><div><small>Call / WhatsApp</small><a href={`tel:+${WA}`}>{PHONE_DISPLAY}</a></div></div>
             <div className="c-item"><div className="ci"><Icon name="mail" /></div><div><small>Email</small><a href="mailto:info@mukulinfra.com">info@mukulinfra.com</a></div></div>
-            <div className="c-item"><div className="ci"><Icon name="pin" /></div><div><small>Office</small><span>Noida, India</span></div></div>
+            <div className="c-item"><div className="ci"><Icon name="pin" /></div><div><small>Office</small><a href={MAP_LINK} target="_blank" rel="noopener">{ADDRESS_LINES[0]}, {ADDRESS_LINES[1]},<br />{ADDRESS_LINES[2]} <span className="mp">· View on map ↗</span></a></div></div>
             <div className="c-item"><div className="ci"><Icon name="instagram" /></div><div><small>Instagram</small><a href={SOCIAL.instagram} target="_blank" rel="noopener">@askmukul_</a></div></div>
           </div>
           <Socials />
@@ -375,10 +377,10 @@ export function Footer() {
           </div>
           <div><h5>Company</h5><ul><li><a href="#about">About</a></li><li><a href="#services">Services</a></li><li><a href="#trust">Trust Promise</a></li><li><a href="#testimonials">Testimonials</a></li><li><a href="#faq">FAQ</a></li></ul></div>
           <div><h5>Focus</h5><ul><li><a href="#dholera">Dholera SIR</a></li><li><a href="#portfolio">Property Types</a></li><li><a href="#process">Our Process</a></li></ul></div>
-          <div><h5>Connect</h5><ul><li><a href={`tel:+${WA}`}>{PHONE_DISPLAY}</a></li><li><a href="mailto:info@mukulinfra.com">info@mukulinfra.com</a></li><li><a href={SOCIAL.instagram} target="_blank" rel="noopener">Instagram</a></li><li><a href={SOCIAL.facebook} target="_blank" rel="noopener">Facebook</a></li><li><a href={SOCIAL.youtube} target="_blank" rel="noopener">YouTube</a></li><li>Noida, India</li></ul></div>
+          <div><h5>Connect</h5><ul><li><a href={`tel:+${WA}`}>{PHONE_DISPLAY}</a></li><li><a href="mailto:info@mukulinfra.com">info@mukulinfra.com</a></li><li><a href={SOCIAL.instagram} target="_blank" rel="noopener">Instagram</a></li><li><a href={SOCIAL.facebook} target="_blank" rel="noopener">Facebook</a></li><li><a href={SOCIAL.youtube} target="_blank" rel="noopener">YouTube</a></li><li><a href={MAP_LINK} target="_blank" rel="noopener">905, Signature Tower 1,<br />SG Highway, Ahmedabad</a></li></ul></div>
         </div>
         <p className="disclaimer">Disclaimer: Real estate investments are subject to market risks. Information on this website is for general guidance only and does not constitute financial advice or a guarantee of returns. Images are for representation only. Please verify all details, approvals and documents independently before investing.</p>
-        <div className="f-bot"><span>© {new Date().getFullYear()} Mukul Infra &amp; Developers. All rights reserved.</span><span>Noida, India</span></div>
+        <div className="f-bot"><span>© {new Date().getFullYear()} Mukul Infra &amp; Developers. All rights reserved.</span><span>Ahmedabad, Gujarat, India</span></div>
       </div>
     </footer>
   );

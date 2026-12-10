@@ -2,7 +2,7 @@
 // While `sample: true`, a visible "Sample" badge is shown so nothing is passed off as a real review.
 // Remove `sample: true` from an entry once it is a genuine, approved review.
 export const testimonials = [
-  { name: 'Client Name', place: 'Noida', type: 'Land Investor', rating: 5, sample: true,
+  { name: 'Client Name', place: 'Ahmedabad', type: 'Land Investor', rating: 5, sample: true,
     text: 'Mukul ji explained every document and the growth plan of the area patiently. No pressure at all — we visited the site twice before deciding.' },
   { name: 'Client Name', place: 'Delhi NCR', type: 'First-time Investor', rating: 5, sample: true,
     text: 'What I liked most was the honesty. He told us the risks and timelines upfront. The registry process was smooth and well supported.' },
