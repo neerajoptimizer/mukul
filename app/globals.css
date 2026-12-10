@@ -337,3 +337,27 @@ header.nav{top:38px}header.nav.scrolled{top:0}
 .soc.fb:hover{background:#1877f2}.soc.yt:hover{background:#ff0000}.soc.wa2:hover{background:#25d366}
 footer .socials{margin-top:18px}
 .mbar a svg{flex:none}
+
+/* testimonials */
+.testi{background:var(--bg)}
+.t-wrap{position:relative;margin-top:50px}
+.t-track{display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:10px 4px 30px;text-align:left}
+.t-track::-webkit-scrollbar{display:none}
+.t-item{flex:0 0 calc((100% - 48px)/3);scroll-snap-align:start;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:34px 30px 28px;position:relative;box-shadow:0 10px 30px -18px rgba(10,26,53,.25);transition:.35s;display:flex;flex-direction:column}
+.t-item:hover{transform:translateY(-6px);box-shadow:var(--shadow);border-color:rgba(212,175,55,.6)}
+.qm{position:absolute;top:6px;right:22px;font-family:'Playfair Display',serif;font-size:5.5rem;line-height:1;color:rgba(212,175,55,.25)}
+.stars{display:flex;gap:3px;margin-bottom:16px}
+.t-item blockquote{color:var(--ink);font-size:1rem;line-height:1.75;flex:1;margin-bottom:24px}
+.t-item figcaption{display:flex;gap:14px;align-items:center;padding-top:20px;border-top:1px solid var(--line)}
+.av{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;flex:none;font-weight:700;color:#1b1503;background:var(--grad-gold)}
+.t-item b{display:block;color:var(--navy)}
+.t-item small{color:var(--muted);font-size:.82rem}
+.t-sample{position:absolute;top:14px;left:14px;font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;background:#fff3cd;color:#7a5b00;border:1px solid #f0d77a;padding:3px 9px;border-radius:999px}
+.t-nav{position:absolute;top:42%;z-index:3;width:46px;height:46px;border-radius:50%;border:1px solid var(--gold);background:var(--navy);color:var(--gold-2);font-size:1.6rem;line-height:1;cursor:pointer;transition:.3s}
+.t-nav:hover{background:var(--gold);color:var(--navy)}
+.t-nav.prev{left:-22px}.t-nav.next{right:-22px}
+.t-dots{display:flex;justify-content:center;gap:10px;margin-top:6px}
+.t-dots button{width:10px;height:10px;border-radius:50%;border:0;background:#c9d2e2;cursor:pointer;transition:.3s;padding:0}
+.t-dots button.on{width:30px;border-radius:999px;background:var(--grad-gold)}
+@media(max-width:1020px){.t-item{flex-basis:calc((100% - 24px)/2)}.t-nav.prev{left:-8px}.t-nav.next{right:-8px}}
+@media(max-width:640px){.t-item{flex-basis:88%}.t-nav{display:none}}

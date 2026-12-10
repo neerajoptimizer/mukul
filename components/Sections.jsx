@@ -373,7 +373,7 @@ export function Footer() {
             <p className="t">Trusted Property Partner. Smart Investment, Secure Future.</p>
             <Socials />
           </div>
-          <div><h5>Company</h5><ul><li><a href="#about">About</a></li><li><a href="#services">Services</a></li><li><a href="#trust">Trust Promise</a></li><li><a href="#faq">FAQ</a></li></ul></div>
+          <div><h5>Company</h5><ul><li><a href="#about">About</a></li><li><a href="#services">Services</a></li><li><a href="#trust">Trust Promise</a></li><li><a href="#testimonials">Testimonials</a></li><li><a href="#faq">FAQ</a></li></ul></div>
           <div><h5>Focus</h5><ul><li><a href="#dholera">Dholera SIR</a></li><li><a href="#portfolio">Property Types</a></li><li><a href="#process">Our Process</a></li></ul></div>
           <div><h5>Connect</h5><ul><li><a href={`tel:+${WA}`}>{PHONE_DISPLAY}</a></li><li><a href="mailto:info@mukulinfra.com">info@mukulinfra.com</a></li><li><a href={SOCIAL.instagram} target="_blank" rel="noopener">Instagram</a></li><li><a href={SOCIAL.facebook} target="_blank" rel="noopener">Facebook</a></li><li><a href={SOCIAL.youtube} target="_blank" rel="noopener">YouTube</a></li><li>Noida, India</li></ul></div>
         </div>

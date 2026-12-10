@@ -1,4 +1,5 @@
 import Navbar from '../components/Navbar';
+import Testimonials from '../components/Testimonials';
 import Effects from '../components/Effects';
 import {
   Defs, TopBar, Hero, Strip, About, Services, Dholera, Gallery, Trust,
@@ -19,6 +20,7 @@ export default function Home() {
       <Gallery />
       <Trust />
       <Process />
+      <Testimonials />
       <CtaBand />
       <Insights />
       <Faq />
