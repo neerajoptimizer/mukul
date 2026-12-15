@@ -80,7 +80,7 @@ export function Hero() {
           </p>
           <div className="cta">
             <a href={waLink()} target="_blank" rel="noopener" className="btn btn-wa"><WaIcon /> Chat on WhatsApp</a>
-            <a href="#contact" className="btn btn-gold">Book Free Consultation →</a>
+            <a href="/#contact" className="btn btn-gold">Book Free Consultation →</a>
           </div>
           <ul className="chips">
             <li>✓ Verified documentation</li>
@@ -136,7 +136,7 @@ export function About() {
             <li>Honest, long-term advice</li><li>End-to-end investor support</li>
             <li>Infrastructure-led focus</li><li>Collaborations &amp; partnerships</li>
           </ul>
-          <a href="#contact" className="btn btn-green">Talk to Mukul</a>
+          <a href="/#contact" className="btn btn-green">Talk to Mukul</a>
         </div>
       </div>
     </section>
@@ -192,6 +192,7 @@ export function Dholera() {
             ))}
           </div>
           <a href={waLink('Hello Mukul, I want guidance on Dholera SIR investment.')} target="_blank" rel="noopener" className="btn btn-gold">Get Dholera Guidance on WhatsApp →</a>
+          {' '}<a href="/dholera" className="btn btn-ghost">Dholera guide: TP1–TP6, villages, infrastructure</a>
         </div>
         <div className="map-card rv d2" style={{ backgroundImage: 'linear-gradient(160deg,rgba(13,42,85,.86),rgba(7,19,39,.95)),url(/img/glass.jpg)', backgroundSize: 'cover' }}>
           <svg className="net" viewBox="0 0 400 480" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
@@ -226,7 +227,7 @@ export function Gallery() {
         <p className="lead rv">From land parcels to premium homes and commercial space — we help you find the right fit.</p>
         <div className="mosaic">
           {tiles.map(([img, t, c], i) => (
-            <a href="#contact" className={`tile ${c} rv d${i % 3}`} key={t}>
+            <a href="/#contact" className={`tile ${c} rv d${i % 3}`} key={t}>
               <img src={`/img/${img}`} alt={t} loading="lazy" />
               <span>{t}<i>Enquire →</i></span>
             </a>
@@ -375,8 +376,8 @@ export function Footer() {
             <p className="t">Trusted Property Partner. Smart Investment, Secure Future.</p>
             <Socials />
           </div>
-          <div><h5>Company</h5><ul><li><a href="#about">About</a></li><li><a href="#services">Services</a></li><li><a href="#trust">Trust Promise</a></li><li><a href="#testimonials">Testimonials</a></li><li><a href="#faq">FAQ</a></li></ul></div>
-          <div><h5>Focus</h5><ul><li><a href="#dholera">Dholera SIR</a></li><li><a href="#portfolio">Property Types</a></li><li><a href="#process">Our Process</a></li></ul></div>
+          <div><h5>Company</h5><ul><li><a href="/#about">About</a></li><li><a href="/#services">Services</a></li><li><a href="/#trust">Trust Promise</a></li><li><a href="/#testimonials">Testimonials</a></li><li><a href="/#faq">FAQ</a></li></ul></div>
+          <div><h5>Focus</h5><ul><li><a href="/dholera">Dholera SIR</a></li><li><a href="/projects">All Projects</a></li><li><a href="/dholera/town-planning">Town Planning TP1–TP6</a></li><li><a href="/projects?loc=dubai">Dubai Projects</a></li><li><a href="/#process">Our Process</a></li></ul></div>
           <div><h5>Connect</h5><ul><li><a href={`tel:+${WA}`}>{PHONE_DISPLAY}</a></li><li><a href="mailto:info@mukulinfra.com">info@mukulinfra.com</a></li><li><a href={SOCIAL.instagram} target="_blank" rel="noopener">Instagram</a></li><li><a href={SOCIAL.facebook} target="_blank" rel="noopener">Facebook</a></li><li><a href={SOCIAL.youtube} target="_blank" rel="noopener">YouTube</a></li><li><a href={MAP_LINK} target="_blank" rel="noopener">905, Signature Tower 1,<br />SG Highway, Ahmedabad</a></li></ul></div>
         </div>
         <p className="disclaimer">Disclaimer: Real estate investments are subject to market risks. Information on this website is for general guidance only and does not constitute financial advice or a guarantee of returns. Images are for representation only. Please verify all details, approvals and documents independently before investing.</p>
@@ -396,7 +397,7 @@ export function FloatingActions() {
       <div className="mbar">
         <a href={`tel:+${WA}`}><Icon name="phone" size={18} /> Call</a>
         <a href={waLink()} target="_blank" rel="noopener" className="m-wa"><WaIcon size={18} /> WhatsApp</a>
-        <a href="#contact"><Icon name="edit" size={18} /> Enquire</a>
+        <a href="/#contact"><Icon name="edit" size={18} /> Enquire</a>
       </div>
     </>
   );

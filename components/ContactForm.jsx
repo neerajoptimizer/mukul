@@ -1,12 +1,12 @@
 'use client';
 import { useState } from 'react';
 
-export default function ContactForm() {
+export default function ContactForm({ subject = '' }) {
   const [f, setF] = useState({ n: '', p: '', i: 'Dholera SIR', b: 'Below ₹10 Lakh', m: '' });
   const set = (k) => (e) => setF({ ...f, [k]: e.target.value });
   const submit = (e) => {
     e.preventDefault();
-    const text = `Hello Mukul, I'd like a consultation.\nName: ${f.n}\nPhone: ${f.p}\nInterested in: ${f.i}\nBudget: ${f.b}\nMessage: ${f.m}`;
+    const text = `Hello Mukul, I'd like a consultation.${subject ? '\nRegarding: ' + subject : ''}\nName: ${f.n}\nPhone: ${f.p}\nInterested in: ${f.i}\nBudget: ${f.b}\nMessage: ${f.m}`;
     window.open('https://wa.me/919115963966?text=' + encodeURIComponent(text), '_blank');
   };
   return (

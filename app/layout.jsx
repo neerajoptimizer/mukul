@@ -1,6 +1,8 @@
 import './globals.css';
 
 export const metadata = {
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://mukulinfra.com'),
+  alternates: { canonical: '/' },
   title: 'Mukul Infra & Developers | Trusted Property Partner – Dholera SIR, Land & Plotting',
   description: 'Mukul Infra & Developers – led by Mukul Anand, 29+ years in real estate. Land, plotting, investment advisory and Dholera SIR smart city opportunities. Smart Investment, Secure Future.',
   openGraph: { title: 'Mukul Infra & Developers – Trusted Property Partner', description: 'Smart Investment, Secure Future. Land, plotting & Dholera SIR guidance by Mukul Anand.', images: ['/logo.jpg'], type: 'website' },
