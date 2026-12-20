@@ -30,6 +30,7 @@ export default async function ProjectPage({ params }) {
       <section className="pd"><div className="container pd-grid">
         <div>
           <div className="pd-img"><ProjectImage pr={p} large /></div>
+          {p.image && <p className="disc">Image: developer’s artist’s impression (AI-generated), for representation only.</p>}
           <h2 className="h2">Overview</h2><p className="body">{p.overview}</p>
           <h2 className="h2">Project specifications</h2>
           <dl className="specs">
