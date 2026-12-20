@@ -403,3 +403,5 @@ footer .socials{margin-top:18px}
 a.card{display:block}
 @media(max-width:1020px){.pd-grid{grid-template-columns:1fr}.pd-side{position:static}.facts{grid-template-columns:1fr 1fr}}
 @media(max-width:640px){.page-hero{padding-top:110px}.frow{grid-template-columns:1fr}.spec{grid-template-columns:1fr;gap:2px}}
+
+.cimg{display:block}.cimg .ph{min-height:210px}
