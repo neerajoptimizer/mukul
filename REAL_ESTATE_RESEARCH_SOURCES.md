@@ -30,3 +30,9 @@ Starting prices are as displayed on the home listing on 2026-12-15 (symbols ~ ^ 
 
 ## Not done (no verified sources reached)
 - Pune projects from other developers, **Goa projects (0 added)**, Gujarat RERA / MahaRERA / Goa RERA registration numbers, official images/brochures, existing client-owned Dholera listings (the website had none).
+
+## Update 2026-12-20 — client-supplied official documents (Google Drive folder "Dholera Doc")
+- Read: gazette notifications for Draft TPS 1–6 (2012/2013) and Preliminary TPS 1A2, 2B1, 2B2, 2B3, 3A, 3B, 4B1, 5A, 5B, 6A (Gujarat Government Gazette Extraordinary, Part IV-C, Apex Authority–GIDB). Sanction status, villages named, notification numbers/dates and modifications are now on the TP pages.
+- Villages: 22 names taken from the village index printed on the DSIRDA Draft TPS-1 OP&FP plan (legend text, spelling may differ from gazette). Scheme-to-village mapping shows ONLY what the gazettes name. Confirm against DICDL records.
+- NOT extractable: "Preliminary" scheme drawings and "TP A4 / TP 2A" scans (no text layer) — areas, plot counts, zoning and road widths per scheme remain "Contact for Details" (TP5/TP6 area/plots still from Wikipedia, flagged). Sub-schemes not in the supplied notifications (1A1, 1A3–1A5, 1B, 2A, 2B4/5, 3C1/3C2, 4A, 4B2, 5C1/5C2, 6B) are not marked as sanctioned.
+- Infrastructure statuses still come from the secondary source; no official infra document was supplied.

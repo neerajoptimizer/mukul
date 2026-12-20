@@ -11,27 +11,78 @@ export const overview = {
   source: WIKI,
 };
 
-const tp = (n, o) => ({ n, slug: `tp${n}`, name: `Town Planning Scheme ${n} (TP${n})`, area: null, plots: null, villages: null, villageNames: null, location: null,
-  zones: { residential: null, commercial: null, industrial: null }, infrastructure: null, roads: null, phases: null, status: null, proposed: null, highlights: null, maps: null,
-  sources: [OFFICIAL], verified: 'Official scheme documents not accessible on ' + CHECKED, ...o });
+// ---- Official documents supplied by the client (Gujarat Government Gazette, Part IV-C, Apex Authority – GIDB notifications) ----
+const GAZ = 'Gujarat Government Gazette Extraordinary (Part IV-C), Apex Authority – GIDB notification';
+const prelim = (code, villages, gazette, notif, date, sanction) => ({ code, villages, gazette, notification: notif, date, sanction });
+export const DOC_SOURCE = 'Client-supplied official gazette notifications (Drive folder “Dholera Doc”), read 2026-12-20';
+
+const tp = (n, o) => ({ n, slug: `tp${n}`, name: `Town Planning Scheme ${n} (TP${n})`,
+  draft: null, split: null, preliminary: [], villages: [], area: null, plots: null, location: null,
+  zones: { residential: null, commercial: null, industrial: null }, infrastructure: null, roads: null, phases: null, proposed: null, highlights: null,
+  sources: [OFFICIAL], verified: 'Based on gazette notifications supplied by the client', ...o });
 
 export const townPlanning = [
-  tp(1, {}), tp(2, {}), tp(3, {}), tp(4, {}),
-  tp(5, { area: 'Approx. 75 km²', plots: 'Approx. 853 plots', villages: 'Spans 5 villages (names not verified)',
-    status: 'One of six schemes proposed to implement the Dholera SIR Development Plan. Current implementation status: verify with DICDL.',
-    highlights: ['Large plot appropriations for the authority to raise resources for public infrastructure (per secondary source)', 'Area around the gamtal reserved as green buffer zone (per secondary source)'],
-    sources: [WIKI, OFFICIAL], verified: 'Secondary source (Wikipedia), checked ' + CHECKED + '; confirm with the official TP5 document' }),
-  tp(6, { area: 'Approx. 67 km²', plots: 'Approx. 612 plots', villages: 'Spans 5 villages (names not verified)',
-    status: 'One of six schemes proposed to implement the Dholera SIR Development Plan. Current implementation status: verify with DICDL.',
-    highlights: ['Prepared with consultation of government departments and the public (per secondary source)'],
-    sources: [WIKI, OFFICIAL], verified: 'Secondary source (Wikipedia), checked ' + CHECKED + '; confirm with the official TP6 document' }),
+  tp(1, { draft: 'Draft TPS-1 sanctioned by the Apex Authority — Notification SIRAA/03/2012/566-A dated 03-10-2012 (Gazette Extra No. 323, 11 Oct 2012)',
+    split: '1A1, 1A2, 1A3, 1A4, 1A5, 1B',
+    preliminary: [prelim('1A2', ['Kadipur', 'Ambali (Ambli)', 'Bhadiyad'], 'Extra No. 187, 30 Mar 2026', 'SIRAA/05/2026/02', '30-03-2026', 'Sanctioned without modifications')],
+    villages: ['Ambli', 'Kadipur', 'Bhadiyad', 'Gogla'],
+    status: 'Draft scheme sanctioned (2012). Of its sub-schemes, only Preliminary TPS 1A2 appears in the notifications supplied; the others are not covered by this data.',
+    highlights: ['The draft plan lists 4 “part villages”: Ambli, Kadipur, Bhadiyad and Gogla (DSIRDA OP & FP plan)', 'Plan shows 18 m, 30 m, 45 m and 55 m TP roads and a 250 m expressway corridor (draft plan legend)'] }),
+  tp(2, { draft: 'Draft TPS-2 sanctioned by the Apex Authority — Notification SIRAA/04/2012/566/B dated 03-10-2012',
+    split: '2A, 2B1, 2B2, 2B3, 2B4/A, 2B4/B, 2B5/A, 2B5/B',
+    preliminary: [
+      prelim('2B1', ['Dholera', 'Kadipur', 'Bhadiyad', 'Bhimtalav'], 'Extra No. 188, 30 Mar 2026', 'SIRAA/06/2026/03', '30-03-2026', 'Sanctioned subject to modifications (Annexure-2: Plan & Redistribution Statement)'),
+      prelim('2B2', ['Dholera', 'Gorasu'], 'Extra No. 189, 30 Mar 2026', 'SIRAA/07/2026/04', '30-03-2026', 'Sanctioned subject to modifications (Annexure-3: Plan & Redistribution Statement)'),
+      prelim('2B3', ['Dholera', 'Gorasu', 'Otariya', 'Sandhida'], 'Extra No. 190, 30 Mar 2026', 'SIRAA/08/2026/05', '30-03-2026', 'Sanctioned without modifications')],
+    villages: ['Dholera', 'Kadipur', 'Bhadiyad', 'Bhimtalav', 'Gorasu', 'Otariya', 'Sandhida'],
+    status: 'Preliminary schemes 2B1, 2B2 and 2B3 sanctioned (30 Mar 2026). 2A, 2B4/A, 2B4/B, 2B5/A and 2B5/B are not covered by the notifications supplied.' }),
+  tp(3, { draft: 'Draft TPS-3 sanctioned by the Apex Authority — Notification SIRAA/06/2013/439 dated 24-10-2013',
+    split: '3A, 3B, 3C1, 3C2',
+    preliminary: [
+      prelim('3A', ['Dholera', 'Mundi', 'Otariya', 'Sandhida'], 'Extra No. 191, 30 Mar 2026', 'SIRAA/09/2026/06', '30-03-2026', 'Sanctioned subject to modifications (Annexure-4; the additional railway line is to be removed, as shown in Plan no. 3)'),
+      prelim('3B', ['Panchi', 'Sangasar', 'Sandhida'], 'Extra No. 333, 11 Nov 2025', 'SIRAA/03/2025/001', '03-11-2025', 'Sanctioned subject to modification: road width revised from 24 m to 25 m as per the Sanctioned Development Plan')],
+    villages: ['Dholera', 'Mundi', 'Otariya', 'Sandhida', 'Panchi', 'Sangasar'],
+    status: 'Preliminary schemes 3A (30 Mar 2026) and 3B (3 Nov 2025) sanctioned. 3C1 and 3C2 are not covered by the notifications supplied.' }),
+  tp(4, { draft: 'Draft TPS-4 sanctioned by the Apex Authority — Notification SIRAA/07/2013/440 dated 24-10-2013',
+    split: '4A, 4B1, 4B2',
+    preliminary: [prelim('4B1', ['Dholera', 'Mundi', 'Sandhida', 'Panchi', 'Hebatpur'], 'Extra No. 192, 30 Mar 2026', 'SIRAA/10/2026/07', '30-03-2026', 'Sanctioned without modifications')],
+    villages: ['Dholera', 'Mundi', 'Sandhida', 'Panchi', 'Hebatpur'],
+    status: 'Preliminary scheme 4B1 sanctioned (30 Mar 2026). 4A and 4B2 are not covered by the notifications supplied.' }),
+  tp(5, { draft: 'Draft TPS-5 sanctioned by the Apex Authority — Notification SIRAA/08/2013/441 dated 24-10-2013',
+    split: '5A, 5B, 5C1, 5C2',
+    preliminary: [
+      prelim('5A', ['Panchi', 'Hebatpur'], 'Extra No. 193, 30 Mar 2026', 'SIRAA/11/2026/08', '30-03-2026', 'Sanctioned subject to modifications (Annexure-5: Plan)'),
+      prelim('5B', ['Hebatpur', 'Bavaliyari'], 'Extra No. 194, 30 Mar 2026', 'SIRAA/12/2026/09', '30-03-2026', 'Sanctioned subject to modifications (Annexure-6: Plan)')],
+    villages: ['Panchi', 'Hebatpur', 'Bavaliyari'],
+    area: 'Approx. 75 km² (secondary source)', plots: 'Approx. 853 plots (secondary source)',
+    status: 'Preliminary schemes 5A and 5B sanctioned (30 Mar 2026). 5C1 and 5C2 are not covered by the notifications supplied.',
+    highlights: ['Area/plot figures come from Wikipedia, not from the gazette — confirm with the sanctioned scheme.'], sources: [OFFICIAL, WIKI] }),
+  tp(6, { draft: 'Draft TPS-6 sanctioned by the Apex Authority — Notification SIRAA/09/2013/442 dated 24-10-2013',
+    split: '6A, 6B',
+    preliminary: [prelim('6A', ['Hebatpur', 'Bavaliyari'], 'Extra No. 195, 30 Mar 2026', 'SIRAA/13/2026/10', '30-03-2026', 'Sanctioned without modifications')],
+    villages: ['Hebatpur', 'Bavaliyari'],
+    area: 'Approx. 67 km² (secondary source)', plots: 'Approx. 612 plots (secondary source)',
+    status: 'Preliminary scheme 6A sanctioned (30 Mar 2026). 6B is not covered by the notifications supplied.',
+    highlights: ['Area/plot figures come from Wikipedia, not from the gazette — confirm with the sanctioned scheme.'], sources: [OFFICIAL, WIKI] }),
 ];
 
+export const sanctionedCount = townPlanning.reduce((n, t) => n + t.preliminary.length, 0);
+
+// 22 village names as printed in the legend of the DSIRDA Draft TPS-1 OP & FP plan (client-supplied). Spelling follows that plan;
+// the gazette spells some differently (Ambali, Bavaliyari). tps[] lists ONLY schemes whose gazette notification names the village.
+const V = (name, tps, alt) => ({ name, alt: alt || null, tps });
 export const villages = {
   expectedCount: 22,
-  verifiedList: [],
-  discrepancy: 'A figure of about 22 villages is widely cited for Dholera SIR (and farmers from about 22 Bhal-region villages are reported to have protested the land pooling). However, the official village list could not be retrieved from DICDL / Gujarat Government sources on ' + CHECKED + ', so no village names are published here and none is assigned to a Town Planning Scheme. This will be completed from the official notified list.',
-  sources: [WIKI, OFFICIAL],
+  verifiedList: [
+    V('Ambli', ['1A2'], 'Ambali (gazette)'), V('Bavliyari', ['5B', '6A'], 'Bavaliyari (gazette)'), V('Bhadiyad', ['1A2', '2B1']), V('Bhangadh', []),
+    V('Bhimtalav', ['2B1']), V('Cher', []), V('Dholera', ['2B1', '2B2', '2B3', '3A', '4B1']), V('Gogla', [], 'Part village of Draft TPS-1 (plan)'),
+    V('Gorasu', ['2B2', '2B3']), V('Hebatpur', ['4B1', '5A', '5B', '6A']), V('Kadipur', ['1A2', '2B1']), V('Khun', []),
+    V('Mahadevpura', []), V('Mingalpur', []), V('Mundi', ['3A', '4B1']), V('Otariya', ['2B3', '3A']),
+    V('Panchi', ['3B', '4B1', '5A']), V('Rahtalav', []), V('Sandhida', ['2B3', '3A', '3B', '4B1']), V('Sangasar', ['3B']),
+    V('Sodhi', []), V('Zankhi', []),
+  ],
+  note: 'The 22 names are printed in the village index of the DSIRDA Draft TPS-1 OP & FP plan supplied by the client. A TP scheme is shown against a village only where a sanctioned preliminary-scheme gazette notification names it; villages with no scheme shown are simply not named in the notifications we have (not necessarily outside any scheme). Check spellings and the scheme-wise list against DICDL records.',
+  sources: [DOC_SOURCE, OFFICIAL],
 };
 
 // status: operational | partial | construction | announced | proposed

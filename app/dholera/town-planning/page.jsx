@@ -13,12 +13,12 @@ export default function TPList() {
   return (
     <Shell>
       <PageHero eyebrow="Dholera SIR" title="Town Planning Schemes (TP1–TP6)" crumbs={[['Home', '/'], ['Dholera SIR', '/dholera'], ['Town Planning', '/dholera/town-planning']]}
-        lead="Six schemes are proposed to implement the Dholera SIR Development Plan. We publish only what we could verify; the rest says “Contact for Details” until official documents are added." />
+        lead="Six schemes are proposed to implement the Dholera SIR Development Plan. Details below come from official Gujarat Government Gazette notifications of the Apex Authority (GIDB); anything not covered says “Contact for Details”." />
       <section><div className="container"><div className="grid-3">
         {townPlanning.map((t) => (
           <Link key={t.slug} href={`/dholera/town-planning/${t.slug}`} className="card">
             <h3>{t.name}</h3>
-            <p><b>Area:</b> {show(t.area)}<br /><b>Plots:</b> {show(t.plots)}<br /><b>Villages:</b> {show(t.villages)}</p>
+            <p><b>Sanctioned preliminary schemes:</b> {t.preliminary.map((x) => x.code).join(', ') || '—'}<br /><b>Villages:</b> {t.villages.join(', ')}</p>
             <span className="more">Details →</span>
           </Link>))}
       </div></div></section>

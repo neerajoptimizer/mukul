@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import Shell, { PageHero } from '../../components/Shell';
-import { overview, townPlanning, infrastructure, villages, CHECKED } from '../../data/dholera';
+import { overview, townPlanning, infrastructure, villages, sanctionedCount, CHECKED } from '../../data/dholera';
 import { byLocation } from '../../data/projects';
 import ProjectCard from '../../components/ProjectCard';
 import { waLink } from '../../components/Sections';
@@ -26,14 +26,14 @@ export default function Dholera() {
       <section><div className="container">
         <div className="facts">
           <div><b>{overview.area}</b><span>Region area</span></div>
-          <div><b>6</b><span>Town Planning Schemes proposed</span></div>
-          <div><b>~{villages.expectedCount}</b><span>Villages (commonly cited; list unverified)</span></div>
+          <div><b>{sanctionedCount}</b><span>Preliminary TP schemes sanctioned (TP1–TP6)</span></div>
+          <div><b>{villages.verifiedList.length}</b><span>Villages named in official plan</span></div>
           <div><b>{infrastructure.length}</b><span>Infrastructure items tracked</span></div>
         </div>
         <p className="note-box" style={{ marginTop: 24 }}>Location: {overview.district}. {overview.distance}. Authority: {overview.authority}. Source: <a href={overview.source} target="_blank" rel="noopener noreferrer">secondary source</a>; official portal: dholera.gujarat.gov.in. Checked {CHECKED}.</p>
         <div className="grid-3" style={{ marginTop: 40 }}>
-          <Link href="/dholera/town-planning" className="card"><h3>Town Planning Schemes</h3><p>TP1–TP6 pages with area, plots, zones and status. Unverified fields are marked clearly.</p><span className="more">Explore →</span></Link>
-          <Link href="/dholera/villages" className="card"><h3>Villages</h3><p>Village list status and the discrepancy note on the “22 villages” figure.</p><span className="more">View →</span></Link>
+          <Link href="/dholera/town-planning" className="card"><h3>Town Planning Schemes</h3><p>TP1–TP6 pages with gazette-backed sanction status, villages and sub-schemes.</p><span className="more">Explore →</span></Link>
+          <Link href="/dholera/villages" className="card"><h3>Villages</h3><p>All 22 villages, with the sanctioned town planning schemes that name them.</p><span className="more">View →</span></Link>
           <Link href="/dholera/infrastructure" className="card"><h3>Infrastructure & updates</h3><p>Airport, expressway, DMIC, solar, semiconductor and more — with status labels and dates.</p><span className="more">View →</span></Link>
         </div>
       </div></section>
