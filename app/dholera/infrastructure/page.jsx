@@ -6,7 +6,7 @@ export const metadata = { title: 'Dholera Infrastructure Updates – Airport, Ex
 export default function Infra() {
   return (
     <Shell>
-      <PageHero eyebrow="Dholera SIR" title="Infrastructure & development updates" crumbs={[['Home', '/'], ['Dholera SIR', '/dholera'], ['Infrastructure', '/dholera/infrastructure']]} lead="Operational, under construction, announced and proposed items are kept separate. Always confirm the latest status with the official agency." />
+      <PageHero bg="/img/land.jpg" eyebrow="Dholera SIR" title="Infrastructure & development updates" crumbs={[['Home', '/'], ['Dholera SIR', '/dholera'], ['Infrastructure', '/dholera/infrastructure']]} lead="Operational, under construction, announced and proposed items are kept separate. Always confirm the latest status with the official agency." />
       <section><div className="container"><div className="infra">
         {infrastructure.map((i) => (
           <article key={i.name} className="infra-item">

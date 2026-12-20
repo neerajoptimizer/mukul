@@ -25,7 +25,7 @@ export default async function ProjectPage({ params }) {
     address: { '@type': 'PostalAddress', addressLocality: p.locality, addressRegion: p.region, addressCountry: p.country } };
   return (
     <Shell>
-      <PageHero eyebrow={`${dev?.name} · ${loc?.name}`} title={p.name} lead={p.short}
+      <PageHero bg={p.locationSlug === 'dubai' ? '/img/dubai.jpg' : '/img/modern.jpg'} eyebrow={`${dev?.name} · ${loc?.name}`} title={p.name} lead={p.short}
         crumbs={[['Home', '/'], ['Projects', '/projects'], [loc?.name || 'Location', `/projects?loc=${p.locationSlug}`], [p.name, `/projects/${p.slug}`]]} />
       <section className="pd"><div className="container pd-grid">
         <div>

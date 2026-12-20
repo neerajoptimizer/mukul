@@ -18,7 +18,7 @@ export default async function TP({ params }) {
   const R = ([k, v]) => <div className="spec" key={k}><dt>{k}</dt><dd>{show(v)}</dd></div>;
   return (
     <Shell>
-      <PageHero eyebrow="Dholera SIR · Town Planning" title={t.name} crumbs={[['Home', '/'], ['Dholera SIR', '/dholera'], ['Town Planning', '/dholera/town-planning'], [`TP${t.n}`, `/dholera/town-planning/${t.slug}`]]}
+      <PageHero bg="/img/land.jpg" eyebrow="Dholera SIR · Town Planning" title={t.name} crumbs={[['Home', '/'], ['Dholera SIR', '/dholera'], ['Town Planning', '/dholera/town-planning'], [`TP${t.n}`, `/dholera/town-planning/${t.slug}`]]}
         lead={t.status} />
       <section><div className="container"><div className="pd-grid">
         <div>

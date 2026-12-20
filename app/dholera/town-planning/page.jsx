@@ -12,7 +12,7 @@ export const metadata = {
 export default function TPList() {
   return (
     <Shell>
-      <PageHero eyebrow="Dholera SIR" title="Town Planning Schemes (TP1–TP6)" crumbs={[['Home', '/'], ['Dholera SIR', '/dholera'], ['Town Planning', '/dholera/town-planning']]}
+      <PageHero bg="/img/land.jpg" eyebrow="Dholera SIR" title="Town Planning Schemes (TP1–TP6)" crumbs={[['Home', '/'], ['Dholera SIR', '/dholera'], ['Town Planning', '/dholera/town-planning']]}
         lead="Six schemes are proposed to implement the Dholera SIR Development Plan. Details below come from official Gujarat Government Gazette notifications of the Apex Authority (GIDB); anything not covered says “Contact for Details”." />
       <section><div className="container"><div className="grid-3">
         {townPlanning.map((t) => (

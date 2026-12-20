@@ -14,7 +14,7 @@ export default function Projects() {
   const ld = { '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: items.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE}/projects/${p.slug}`, name: p.name })) };
   return (
     <Shell>
-      <PageHero eyebrow="Projects" title="Real estate projects across India & Dubai" crumbs={[['Home', '/'], ['Projects', '/projects']]}
+      <PageHero bg="/img/towers.jpg" eyebrow="Projects" title="Real estate projects across India & Dubai" crumbs={[['Home', '/'], ['Projects', '/projects']]}
         lead="Projects are listed only after checking the developer’s official source. Prices are the developer’s starting prices on the date shown; always confirm RERA details before you buy." />
       <section><div className="container"><ProjectsExplorer items={items} locations={LOCATIONS} developers={DEVELOPERS} /></div></section>
       <JsonLd data={ld} />

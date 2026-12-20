@@ -7,7 +7,7 @@ export default function Villages() {
   const list = villages.verifiedList;
   return (
     <Shell>
-      <PageHero eyebrow="Dholera SIR" title="The 22 villages of Dholera SIR" crumbs={[['Home', '/'], ['Dholera SIR', '/dholera'], ['Villages', '/dholera/villages']]} lead="Village names with the sanctioned preliminary Town Planning Schemes that officially name them." />
+      <PageHero bg="/img/land.jpg" eyebrow="Dholera SIR" title="The 22 villages of Dholera SIR" crumbs={[['Home', '/'], ['Dholera SIR', '/dholera'], ['Villages', '/dholera/villages']]} lead="Village names with the sanctioned preliminary Town Planning Schemes that officially name them." />
       <section><div className="container">
         <div className="note-box">{villages.note}</div>
         <div className="grid-3" style={{ marginTop: 24 }}>

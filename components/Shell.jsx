@@ -18,9 +18,9 @@ export function Crumbs({ items }) {
 }
 export const JsonLd = ({ data }) => <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }} />;
 
-export function PageHero({ eyebrow, title, lead, crumbs, children }) {
+export function PageHero({ eyebrow, title, lead, crumbs, bg, children }) {
   return (
-    <header className="page-hero">
+    <header className="page-hero" style={bg ? { backgroundImage: `linear-gradient(160deg,rgba(5,15,34,.92),rgba(10,26,53,.82) 60%,rgba(11,42,82,.75)),url(${bg})`, backgroundSize: 'cover', backgroundPosition: 'center' } : undefined}>
       <div className="container">
         <Crumbs items={crumbs} />
         <span className="eyebrow">{eyebrow}</span>

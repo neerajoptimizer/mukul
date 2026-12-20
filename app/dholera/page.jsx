@@ -16,7 +16,7 @@ export default function Dholera() {
   const list = byLocation('dholera-sir');
   return (
     <Shell>
-      <PageHero eyebrow="Dholera SIR" title="Dholera Smart City — what is real, what is planned" crumbs={[['Home', '/'], ['Dholera SIR', '/dholera']]}
+      <PageHero bg="/img/land.jpg" eyebrow="Dholera SIR" title="Dholera Smart City — what is real, what is planned" crumbs={[['Home', '/'], ['Dholera SIR', '/dholera']]}
         lead="A fact-checked guide. Every item shows whether it is operational, under construction, announced or only proposed — with the source and the date we checked.">
         <div className="cta" style={{ marginTop: 24 }}>
           <a className="btn btn-wa" href={waLink('Hello Mukul, I want guidance on Dholera SIR.')} target="_blank" rel="noopener noreferrer">Ask about Dholera</a>
