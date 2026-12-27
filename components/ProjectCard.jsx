@@ -17,7 +17,7 @@ export function ProjectImage({ pr, large }) {
   return (
     <div className={'ph' + (large ? ' big' : '')} role="img" aria-label={`${pr.name} — representative image, not the actual project`}
       style={(rep) ? { backgroundImage: `linear-gradient(0deg,rgba(5,15,34,.85),rgba(5,15,34,.15) 65%),url(${rep})`, backgroundSize: 'cover', backgroundPosition: 'center' } : undefined}>
-      {!rep && <><b>{pr.name}</b><span>{pr.locality}{loc ? ` · ${loc}` : ''}</span></>}<i>Representative image · official images on developer website</i>
+      {!rep && <><b>{pr.name}</b><span>{pr.locality}{loc ? ` · ${loc}` : ''}</span></>}<i>Representative image</i>
     </div>
   );
 }
