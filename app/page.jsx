@@ -2,6 +2,7 @@ import Navbar from '../components/Navbar';
 import Testimonials from '../components/Testimonials';
 import HomeProjects from '../components/HomeProjects';
 import Effects from '../components/Effects';
+import VideoSection from '../components/VideoSection';
 import {
   Defs, TopBar, Hero, Strip, About, Services, Dholera, Gallery, Trust,
   Process, CtaBand, Insights, Faq, Contact, Footer, FloatingActions,
@@ -16,6 +17,7 @@ export default function Home() {
       <Hero />
       <Strip />
       <About />
+      <VideoSection />
       <Services />
       <HomeProjects />
       <Dholera />
